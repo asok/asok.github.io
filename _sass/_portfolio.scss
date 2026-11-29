@@ -23,7 +23,6 @@ body { background: $background-color; color: $text-color; }
 .portfolio-cta-secondary:hover,.portfolio-cta-secondary:visited { color:$text-color; }
 .portfolio-frame { overflow:hidden; background:$grey-color-light; }
 .portfolio-frame img { width:100%; height:auto; aspect-ratio:6/7; object-fit:cover; transition:transform .35s ease; }
-.portfolio-frame:hover img { transform:scale(1.025); }
 .portfolio-projects { scroll-margin-top:1rem; padding-block:clamp(2.5rem,7vw,6rem); border-top:1px solid $grey-color-light; }
 .portfolio-projects-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
 .portfolio-projects h2 { font-size:clamp(2.5rem,5vw,5rem); line-height:1; }
