@@ -11,7 +11,7 @@ body { background: $background-color; color: $text-color; }
 .portfolio-role,.portfolio-stack { color:$brand-color; font:650 .76rem/1.35 ui-monospace,monospace; letter-spacing:.085em; text-transform:uppercase; }
 .portfolio-hero h1,.portfolio-projects h2 { font-family:"Helvetica Neue",Arial,sans-serif; font-weight:600; letter-spacing:-.06em; }
 .portfolio-hero h1 { font-size:clamp(4rem,8.6vw,8.75rem); line-height:.92; margin:.23em 0; }
-.portfolio-bio { max-width:36ch; color:$grey-color; font-size:clamp(1.05rem,1.65vw,1.4rem); }
+.portfolio-bio { max-width:44ch; color:$grey-color; font-size:clamp(1.05rem,1.65vw,1.4rem); }
 .software { font-style:italic; color:$brand-color; }
 .products { font-weight:bold; color:$brand-color; }
 .portfolio-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.7rem; }
