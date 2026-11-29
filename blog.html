@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+<div class="home blog-home wrap">
+  <h1 class="page-heading">Blog</h1>
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <h2>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <span class="post-icon">
+          {% if post.categories contains "rails" %}{% include icon-rails.html size="36px" %}
+          {% elsif post.categories contains "ruby" %}{% include icon-ruby.html size="36px" %}
+          {% elsif post.categories contains "emacs" %}{% include icon-emacs.html size="36px" %}
+          {% elsif post.categories contains "elixir" %}{% include icon-elixir.html size="36px" %}
+          {% elsif post.categories contains "phoenix" %}{% include icon-phoenix.html size="36px" %}
+          {% endif %}
+        </span>
+      </h2>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="rss-subscribe">Subscribe <a href="{{ '/feed.xml' | relative_url }}">via RSS</a></p>
+</div>

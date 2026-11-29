@@ -1,44 +1,51 @@
 ---
 layout: default
+title: Asok · Open-source projects
+description: Open-source projects by Asok for Emacs, Rails and Ruby.
 ---
+<main class="portfolio wrap">
+  <section class="portfolio-hero" aria-labelledby="intro-title">
+    <div class="portfolio-intro">
+      <p class="portfolio-role">Open-source developer</p>
+      <h1 id="intro-title">Hi, I’m Adam Sokolnicki<span>.</span></h1>
+      <p class="portfolio-bio">I write software and build products.</p>
+      <a class="portfolio-cta" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="portfolio-frame">
+      <img src="{{ '/images/adam-sokolnicki.jpg' | relative_url }}" alt="Adam Sokolnicki" width="768" height="768" fetchpriority="high">
+    </div>
+  </section>
 
-<div class="home">
-
-  <h1 class="page-heading">Posts</h1>
-
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-        </span>
-
-        <span>
-          <h2>
-            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title | escape }}</a>
-            <span class="post-icon">
-              {% if post.categories contains "rails" %}
-              {% include icon-rails.html size="36px" %}
-
-              {% elsif post.categories contains "ruby" %}
-              {% include icon-ruby.html size="36px" %}
-
-              {% elsif post.categories contains "emacs" %}
-              {% include icon-emacs.html size="36px" %}
-
-              {% elsif post.categories contains "elixir" %}
-              {% include icon-elixir.html size="36px" %}
-
-              {% elsif post.categories contains "phoenix" %}
-              {% include icon-phoenix.html size="36px" %}
-
-              {% endif %}
-            </span>
-          </h2>
-        </span>
-      </li>
-      {% endfor %}
-  </ul>
-
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
-
-</div>
+  <section class="portfolio-projects" id="projects" aria-labelledby="projects-title">
+    <div class="portfolio-projects-heading">
+      <h2 id="projects-title">Selected projects</h2>
+      <a href="https://github.com/asok?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="portfolio-project-list">
+      <li><a class="portfolio-project" href="https://pvest.eu/locale/en">
+        <div class="portfolio-thumb portfolio-thumb-pvest"><img src="{{ '/images/pvest.jpg' | relative_url }}" alt="" loading="lazy"></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Elixir</p><h3>pvest</h3><p class="portfolio-description">Web app for calculating PV investment.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="portfolio-project" href="https://apps.apple.com/us/app/fogpane/id6792567486">
+        <div class="portfolio-thumb portfolio-thumb-fogpane"><img src="{{ '/images/fogpane.webp' | relative_url }}" alt="" loading="lazy"></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Flutter</p><h3>fogpane</h3><p class="portfolio-description">Mobile app for killing time.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="portfolio-project" href="https://github.com/asok/projectile-rails">
+        <div class="portfolio-thumb portfolio-thumb-rails"><img src="{{ '/images/projectile.webp' | relative_url }}" alt="" loading="lazy"></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Emacs</p><h3>projectile-rails</h3><p class="portfolio-description">Emacs package for working with Rails projects. Downloaded more than 100k times.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="portfolio-project" href="https://github.com/asok/all-the-icons-ivy">
+        <div class="portfolio-thumb portfolio-thumb-ivy"><img src="{{ '/images/ivy.webp' | relative_url }}" alt="" loading="lazy"></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Emacs</p><h3>all-the-icons-ivy</h3><p class="portfolio-description">Add file and buffer icons to Ivy and Counsel’s completion lists in Emacs.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="portfolio-project" href="https://github.com/asok/migration_button">
+        <div class="portfolio-thumb portfolio-thumb-migration"><span aria-hidden="true">Run migrations <span>→</span></span></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Ruby</p><h3>migration_button</h3><p class="portfolio-description">Run pending Rails database migrations from the browser. Predates Rails own version.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="portfolio-project" href="https://github.com/asok/autochthon">
+        <div class="portfolio-thumb portfolio-thumb-ruby"><img src="{{ '/images/ruby.svg' | relative_url }}" alt="" loading="lazy"></div>
+        <div class="portfolio-project-copy"><p class="portfolio-stack">Ruby</p><h3>autochthon</h3><p class="portfolio-description">Host and manage an application’s translations in a database.</p></div><span class="portfolio-out" aria-hidden="true">↗</span>
+      </a></li>
+    </ul>
+  </section>
+</main>

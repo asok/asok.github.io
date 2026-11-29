@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Throwaway prototype for the homepage. Compare three layouts with ?variant=A, B or C. -->
+<html lang="en" data-variant="A">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Open-source projects by Asok for Emacs, Rails and Ruby.">
+  <title>Asok · Open-source projects</title>
+  <script>
+    const variants = ['A', 'B', 'C'];
+    const selected = new URLSearchParams(location.search).get('variant');
+    document.documentElement.dataset.variant = variants.includes(selected) ? selected : 'A';
+  </script>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap">
+    <a class="wordmark" href="#main">asok<span>.</span></a>
+    <nav aria-label="Site">
+      <a href="#projects">Projects</a>
+      <a href="https://asok.github.io/">Blog</a>
+      <a href="https://github.com/asok">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="intro">
+        <p class="role">Open-source developer</p>
+        <h1 id="intro-title">Hi, I’m Adam Sokolnicki<span>.</span></h1>
+        <p class="bio">I build web applications and tools for the way I work, from Rails development to finding my way around Emacs.</p>
+        <a class="cta" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="frame">
+        <img class="hero-photo" src="workspace.jpg" alt="" width="1500" height="998">
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="projects-heading">
+        <h2 id="projects-title">Selected projects</h2>
+        <a href="https://github.com/asok?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="project-list">
+        <li>
+          <a class="project" href="https://github.com/asok/projectile-rails">
+            <div class="thumb thumb-rails"><img class="screenshot" src="projectile.webp" alt=""></div>
+            <div class="project-copy">
+              <p class="stack">Emacs · Rails</p>
+              <h3>projectile-rails</h3>
+              <p class="description">Jump between models, controllers, views, and tests in a Rails app from Emacs.</p>
+            </div>
+            <span class="out" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/asok/all-the-icons-ivy">
+            <div class="thumb thumb-ivy"><img class="screenshot" src="ivy.webp" alt=""></div>
+            <div class="project-copy">
+              <p class="stack">Emacs · Ivy</p>
+              <h3>all-the-icons-ivy</h3>
+              <p class="description">Add file and buffer icons to Ivy and Counsel’s completion lists in Emacs.</p>
+            </div>
+            <span class="out" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/asok/migration_button">
+            <div class="thumb thumb-migration"><span aria-hidden="true">Run migrations <span>→</span></span></div>
+            <div class="project-copy">
+              <p class="stack">Ruby · Rails</p>
+              <h3>migration_button</h3>
+              <p class="description">Run pending Rails database migrations from the browser.</p>
+            </div>
+            <span class="out" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/asok/autochthon">
+            <div class="thumb thumb-ruby"><img src="../../images/ruby.svg" alt=""></div>
+            <div class="project-copy">
+              <p class="stack">Ruby · Sinatra</p>
+              <h3>autochthon</h3>
+              <p class="description">Manage an application’s translations with a small, self-hosted Sinatra app.</p>
+            </div>
+            <span class="out" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <a href="https://asok.github.io/">Read the blog <span aria-hidden="true">↗</span></a>
+    <a class="credit" href="https://unsplash.com/photos/mcSDtbWXUZU">Photo by Christopher Gower on Unsplash</a>
+  </footer>
+
+  <nav class="switcher" aria-label="Portfolio concepts">
+    <a id="previous" href="?variant=C" aria-label="Previous concept">←</a>
+    <span id="concept" aria-live="polite">A · Editorial</span>
+    <a id="next" href="?variant=B" aria-label="Next concept">→</a>
+  </nav>
+  <script>
+    const names = ['Editorial', 'Project gallery', 'Developer index'];
+    const current = variants.indexOf(document.documentElement.dataset.variant);
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    previous.href = '?variant=' + variants[(current + 2) % variants.length];
+    next.href = '?variant=' + variants[(current + 1) % variants.length];
+    document.getElementById('concept').textContent = variants[current] + ' · ' + names[current];
+
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          event.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft') previous.click();
+      if (event.key === 'ArrowRight') next.click();
+    });
+  </script>
+</body>
+</html>
