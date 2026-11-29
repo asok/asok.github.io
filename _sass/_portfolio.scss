@@ -31,7 +31,7 @@ body { background: $background-color; color: $text-color; }
 .portfolio-project-list { display:grid; gap:0; margin:0; padding:0; list-style:none; border-top:1px solid $grey-color-light; }
 .portfolio-bio-section { scroll-margin-top:1rem; padding-block:clamp(2.5rem,7vw,6rem); border-top:1px solid $grey-color-light; }
 .portfolio-bio-section h2 { max-width:12ch; margin:0 0 1rem; font:600 clamp(2.5rem,5vw,5rem)/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.06em; }
-.portfolio-bio-section p { max-width:60ch; color:$grey-color; font-size:clamp(1.05rem,1.65vw,1.4rem); }
+.portfolio-bio-section p { max-width:60ch; color:$grey-color; font-size:clamp(1.35rem,2.1vw,1.8rem); }
 .portfolio-project-copy,.portfolio-thumb,.portfolio-project,.blog-home .post-link { transition:filter .2s ease,opacity .2s ease,transform .18s ease; }
 .portfolio-project { display:grid; grid-template-columns:clamp(5.75rem,14vw,12rem) 1fr auto; gap:clamp(.75rem,3vw,2.5rem); align-items:center; padding-block:1rem; border-bottom:1px solid $grey-color-light; }
 .portfolio-project:hover { text-decoration:none; transform:translateY(-2px); }
