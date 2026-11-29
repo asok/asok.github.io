@@ -126,6 +126,15 @@ h3 { font: 650 clamp(1.05rem, 2.3vw, 2rem)/1.15 var(--display); overflow-wrap: a
 .switcher a:hover { background: #383b35; text-decoration: none; }
 .switcher a:focus-visible { outline-color: white; outline-offset: -2px; }
 
+.software {
+  font-style:italic;
+  color:#a43520;
+}
+.products {
+  font-weight:bold;
+  color:#a43520;
+}
+
 [data-variant="B"] {
   --paper: #f0f5ff;
   --ink: #172448;
