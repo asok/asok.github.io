@@ -16,7 +16,6 @@ body { background: $background-color; color: $text-color; }
 .products { font-weight:bold; color:$brand-color; }
 .portfolio-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.7rem; }
 .portfolio-cta { display:inline-flex; min-height:46px; align-items:center; gap:.7em; padding:.45em 1em; color:$background-color; background:$text-color; font-weight:600; transition:filter .2s ease,opacity .2s ease; }
-.portfolio-actions:has(.portfolio-cta:hover) .portfolio-cta:not(:hover),
 .portfolio-actions:has(.portfolio-cta:focus-visible) .portfolio-cta:not(:focus-visible) { filter:blur(2px); opacity:.45; }
 .portfolio-cta:hover,.portfolio-cta:visited { color:$background-color; text-decoration:none; }
 .portfolio-cta-secondary { color:$text-color; background:transparent; box-shadow:inset 0 0 0 1px $grey-color-light; }
@@ -33,7 +32,7 @@ body { background: $background-color; color: $text-color; }
 .portfolio-bio-section p { max-width:60ch; color:$grey-color; font-size:clamp(1.35rem,2.1vw,1.8rem); }
 .portfolio-project-copy,.portfolio-thumb,.portfolio-project,.blog-home .post-link { transition:filter .2s ease,opacity .2s ease,transform .18s ease; }
 .portfolio-project { display:grid; grid-template-columns:clamp(5.75rem,14vw,12rem) 1fr auto; gap:clamp(.75rem,3vw,2.5rem); align-items:center; padding-block:1rem; border-bottom:1px solid $grey-color-light; }
-.portfolio-project:hover { text-decoration:none; transform:translateY(-2px); }
+.portfolio-project:hover { text-decoration:none; }
 .portfolio-project:hover h3 { text-decoration:underline; text-underline-offset:.2em; }
 .portfolio-thumb { display:grid; place-items:center; aspect-ratio:16/10; overflow:hidden; background:#f3d6cc; }
 .portfolio-thumb-ivy { background:#20252b; }
@@ -53,9 +52,7 @@ body { background: $background-color; color: $text-color; }
 .blog-home .page-heading { font:600 clamp(2.5rem,5vw,5rem)/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.06em; margin-bottom:1.5rem; }
 .blog-home .post-list { border-top:1px solid $grey-color-light; }
 .blog-home .post-list>li { position:relative; margin:0; padding:1.2rem 3.5rem 1.2rem 0; border-bottom:1px solid $grey-color-light; transition:filter .2s ease,opacity .2s ease; }
-.portfolio-project-list:hover .portfolio-project:not(:hover),
-.portfolio-project-list:focus-within .portfolio-project:not(:focus-visible),
-.blog-home .post-list:has(.post-link:hover) li:not(:has(.post-link:hover)) .post-link,
+.portfolio-project-list:has(.portfolio-project:focus-visible) .portfolio-project:not(:focus-visible),
 .blog-home .post-list:has(.post-link:focus-visible) li:not(:has(.post-link:focus-visible)) .post-link { filter:blur(2px); opacity:.45; }
 .blog-home .post-link { font:600 clamp(1.3rem,2.5vw,2rem)/1.2 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.035em; }
 .blog-home .post-icon { position:absolute; right:.25rem; top:50%; transform:translateY(-50%); }
@@ -72,3 +69,11 @@ body { background: $background-color; color: $text-color; }
   .portfolio .site-nav { background:$background-color; }
 }
 @media(prefers-reduced-motion:reduce) { .portfolio-frame img,.portfolio-project,.blog-home .post-list>li { transition:none; } }
+
+// Hover effects only on devices that can really hover; on touch screens a tap leaves :hover stuck.
+@media (hover: hover) {
+  .portfolio-actions:has(.portfolio-cta:hover) .portfolio-cta:not(:hover),
+  .portfolio-project-list:hover .portfolio-project:not(:hover),
+  .blog-home .post-list:has(.post-link:hover) li:not(:has(.post-link:hover)) .post-link { filter:blur(2px); opacity:.45; }
+  .portfolio-project:hover { transform:translateY(-2px); }
+}
